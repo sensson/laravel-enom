@@ -27,6 +27,8 @@ class Domain extends Data
         public ?string $expires_at = null,
         public ?string $auth_code = null,
         public array $dnssec = [],
+        public bool $irtp_locked = false,
+        public ?string $irtp_locked_until = null,
     ) {
         //
     }
