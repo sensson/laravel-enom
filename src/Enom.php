@@ -10,6 +10,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
+use SensitiveParameter;
 use Sensson\Enom\Exceptions\ApiException;
 use Sensson\Enom\Exceptions\ConnectionException;
 use Sensson\Enom\Exceptions\EnomException;
@@ -24,7 +25,7 @@ class Enom extends Connector
 
     public function __construct(
         protected string $username,
-        protected string $token,
+        #[SensitiveParameter] protected string $token,
         protected bool $sandbox = true,
     ) {
         //

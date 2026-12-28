@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Sensson\Enom\Requests\Domains;
 
 use Saloon\Http\Response;
+use SensitiveParameter;
 use Sensson\Enom\Data\DomainName;
 use Sensson\Enom\Data\DomainTransfer;
 use Sensson\Enom\Requests\EnomRequest;
@@ -13,7 +14,7 @@ class TransferDomain extends EnomRequest
 {
     public function __construct(
         protected DomainName $domain,
-        protected string $code,
+        #[SensitiveParameter] protected string $code,
     ) {
         //
     }
