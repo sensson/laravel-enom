@@ -6,6 +6,7 @@ namespace Sensson\Enom\Resources;
 
 use Illuminate\Support\Collection;
 use Saloon\Http\BaseResource;
+use SensitiveParameter;
 use Sensson\Enom\Data\AuthCode;
 use Sensson\Enom\Data\Contact;
 use Sensson\Enom\Data\Dnssec;
@@ -73,7 +74,7 @@ class DomainsResource extends BaseResource
         return $this->connector->send(new RenewDomain(new DomainName($sld, $tld), $years))->dto();
     }
 
-    public function transfer(string $sld, string $tld, string $authCode): DomainTransfer
+    public function transfer(string $sld, string $tld, #[SensitiveParameter] string $authCode): DomainTransfer
     {
         return $this->connector->send(new TransferDomain(new DomainName($sld, $tld), $authCode))->dto();
     }
