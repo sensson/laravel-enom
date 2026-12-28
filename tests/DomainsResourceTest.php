@@ -111,6 +111,36 @@ it('registers a domain with separate contacts', function (): void {
     });
 });
 
+it('reads the transfer lock after a registrant change', function (): void {
+    $mock = new MockClient([
+        GetDomain::class => MockResponse::make(
+            '<interface-response><GetDomainInfo><services><entry name="irtpsettings"><irtpsetting><optout>True</optout><transferlock>True</transferlock><transferlockexpdate daysremaining="54" utc="2016-12-13T18:10:01.000Z" epoch="1481623801">12/13/2016 10:10 AM</transferlockexpdate></irtpsetting></entry></services></GetDomainInfo></interface-response>'
+        ),
+        GetDnsSec::class => MockResponse::make('<interface-response></interface-response>'),
+    ]);
+
+    Enom::fake($mock);
+
+    expect(Enom::domains()->get('example', 'com'))
+        ->irtp_locked->toBeTrue()
+        ->irtp_locked_until->toBe('2016-12-13T18:10:01.000Z');
+});
+
+it('reports no transfer lock when enom sends none', function (): void {
+    $mock = new MockClient([
+        GetDomain::class => MockResponse::make(
+            '<interface-response><GetDomainInfo><status><registrationstatus>Registered</registrationstatus></status></GetDomainInfo></interface-response>'
+        ),
+        GetDnsSec::class => MockResponse::make('<interface-response></interface-response>'),
+    ]);
+
+    Enom::fake($mock);
+
+    expect(Enom::domains()->get('example', 'com'))
+        ->irtp_locked->toBeFalse()
+        ->irtp_locked_until->toBeNull();
+});
+
 it('gets domain info including dnssec', function (): void {
     $mock = new MockClient([
         GetDomain::class => MockResponse::make(

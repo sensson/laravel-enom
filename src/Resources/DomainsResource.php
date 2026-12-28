@@ -48,6 +48,8 @@ class DomainsResource extends BaseResource
             status: $info->status,
             expires_at: $info->expires_at,
             dnssec: $dnssec,
+            irtp_locked: $info->irtp_locked,
+            irtp_locked_until: $info->irtp_locked_until,
         );
     }
 

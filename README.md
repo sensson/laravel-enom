@@ -97,6 +97,17 @@ Enom::domains()->unlock('example', 'com');
 $locked = Enom::domains()->locked('example', 'com');
 ```
 
+`locked()` reads the registrar lock, the one `lock()` and `unlock()` change. A change of the registrant of a
+gTLD domain also sets the ICANN 60-day transfer lock, which cannot be removed through this package. Read it
+from the domain info:
+
+```php
+$domain = Enom::domains()->get('example', 'com');
+
+$domain->irtp_locked;       // true while the 60-day lock is active
+$domain->irtp_locked_until; // "2016-12-13T18:10:01.000Z", in UTC
+```
+
 #### EPP / auth code (outgoing transfer)
 
 ```php
