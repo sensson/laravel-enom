@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace Sensson\Enom;
 
+use Saloon\Exceptions\Request\FatalRequestException;
 use Saloon\Http\Connector;
+use Saloon\Http\Faking\MockClient;
+use Saloon\Http\Request;
 use Saloon\Http\Response;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
+use Sensson\Enom\Exceptions\ApiException;
+use Sensson\Enom\Exceptions\ConnectionException;
 use Sensson\Enom\Exceptions\EnomException;
 use Sensson\Enom\Resources\AccountResource;
 use Sensson\Enom\Resources\DomainsResource;
@@ -32,6 +37,19 @@ class Enom extends Connector
             : 'https://reseller.enom.com';
     }
 
+    /**
+     * The request URL holds the token, so the original exception is left out
+     * on purpose: its message contains that URL.
+     */
+    public function send(Request $request, ?MockClient $mockClient = null, ?callable $handleRetry = null): Response
+    {
+        try {
+            return parent::send($request, $mockClient, $handleRetry);
+        } catch (FatalRequestException) {
+            throw new ConnectionException('Could not reach Enom.');
+        }
+    }
+
     public function hasRequestFailed(Response $response): bool
     {
         return $response->status() >= 400 || $this->errorMessage($response) !== null;
@@ -42,7 +60,7 @@ class Enom extends Connector
         $message = $this->errorMessage($response);
 
         if ($message === null) {
-            return parent::getRequestException($response, $senderException);
+            return new ApiException("Enom returned HTTP status {$response->status()}.");
         }
 
         return EnomException::fromMessage($message);
