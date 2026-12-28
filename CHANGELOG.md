@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-enom` will be documented in this file.
 
+## v0.0.6 - 2026-12-28
+
+### What's Changed
+
+* feat: read the 60-day transfer lock by @ju5t in https://github.com/sensson/laravel-enom/pull/18
+
+**Full Changelog**: https://github.com/sensson/laravel-enom/compare/v0.0.5...v0.0.6
+
 ## v0.0.5 - 2026-12-28
 
 ### What's Changed
